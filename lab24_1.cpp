@@ -64,3 +64,20 @@ void List::append(int d){
 }
 
 //Write List::remove() here
+void List::remove(int index) {
+    if (index < 0 || index >= size) return;
+    Node *toDelete;
+    if (index == 0) {
+        toDelete = root;
+        root = root->next;
+    } else {
+        Node *prev = root;
+        for (int i = 0; i < index - 1; i++) {
+            prev = prev->next;
+        }
+        toDelete = prev->next;
+        prev->next = toDelete->next;
+    }
+    delete toDelete;
+    size--;
+}

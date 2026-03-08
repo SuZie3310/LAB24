@@ -12,3 +12,11 @@ int main(){
 	
 	return 0;
 }
+int count(int data[], int size) {
+    set<int> unique_elements;
+
+    for (int i = 0; i < size; i++) {
+        unique_elements.insert(data[i]);
+    }
+    return unique_elements.size();
+}
